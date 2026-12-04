@@ -1,0 +1,43 @@
+name: Validate skills
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate skills
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Verify repository policy and skill definitions
+        run: |
+          test -s LICENSE
+          test -s README.md
+          test -s SECURITY.md
+          test -s .github/CODEOWNERS
+          for f in */SKILL.md; do
+            test -s "$f"
+          done
+      - name: Run collection contributor skill evals
+        run: node sonic-field-collection-contributor/evals/run-evals.mjs
