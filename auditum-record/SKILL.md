@@ -33,8 +33,10 @@ entry bytes.
 - **Audio-optional by design.** Five `media[].status` states (`embedded`,
   `external`, `ephemeral_local`, `withheld`, `absent`) make non-audio
   inscriptions, discarded ephemeral audio, and pre-capture refusals first-class
-  records. Non-embedded states pair a typed `absence_kind` (`refused`,
-  `not_retained`, `unavailable`, `forgotten`, `non_audio`) with `attributed_to`.
+  records. `external` carries `sha256`, `bytes`, `mime`, and `resolvers[]`
+  (without absence attribution); `ephemeral_local`, `withheld`, and `absent`
+  pair a typed `absence_kind` (`refused`, `not_retained`, `unavailable`,
+  `forgotten`, `non_audio`) with `attributed_to`.
 - **Content-addressed JCS DAG.** Every layer in `layers/sha256/<64-hex>.json`
   is canonicalized with RFC 8785 JCS and addressed by its `sha256:<64-hex>`
   digest across seven orthogonal Core kinds: `encounter` (`parent_ids: []`),
