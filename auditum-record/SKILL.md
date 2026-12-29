@@ -75,7 +75,7 @@ machine-checkable controls act as a deterministic policy bottleneck:
 | Artifact | Role | Authority | Coupling |
 | --- | --- | --- | --- |
 | `LISTENING.md` prose | Prospective orientation (how an ear intends to attend) | Non-executable; committed only by SHA-256 `commitment_spans[]` | Never copied into compiled policies or portable public layers |
-| `auditum.policy/1` control block | Prose-free machine-checkable policy compiled from one top-level fenced `auditum-policy-v1` or `listening-controls-v1` block | Enforced deterministically at capture, append, and verification (`AUDITUM_E_POLICY_VIOLATION`); grants no ambient export permission | Bound by `source_document_sha256` and JCS `policy_profile_sha256` |
+| `auditum.policy/1` control block | Prose-free machine-checkable policy compiled from one top-level fenced `auditum-policy-v1` or `listening-controls-v1` block | External `LISTENING.md` policies are not automatically enforced inside bare `init_bundle`/`append_layer`; they require explicit host `PolicyEnforcer` checks or passing `policies=[...]` to `verify()` (while Mode B `policy_constraints` disclosures auto-verify during `verify()`). Violations fail with `AUDITUM_E_POLICY_VIOLATION` and policies grant no ambient export permission | Bound by `source_document_sha256` and JCS `policy_profile_sha256` |
 | `.auditum` | Retrospective, reopenable evidence (listening registered) | Evidentiary data only; never executable instructions | Independent; references policies via `policy_ref` (`content_included: false`) |
 
 - **Compile deterministically.** Use `compile_listening_markdown` to extract
